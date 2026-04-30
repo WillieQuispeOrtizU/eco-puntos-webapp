@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioWallet WebApp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="loginView" class="login-container">
+    <div class="login-card">
+      <h1>BioWallet</h1>
+      <p>Plataforma web de recompensas saludables</p>
+
+      <label>Usuario</label>
+      <input type="text" id="usuario" placeholder="Ingrese usuario">
+
+      <label>Contraseña</label>
+      <input type="password" id="password" placeholder="Ingrese contraseña">
+
+      <button onclick="iniciarSesion()">Ingresar</button>
+
+      <small>Usuario: socio | Contraseña: 12345</small>
+
+      <p id="loginMensaje" class="error"></p>
+    </div>
+  </section>
+
+  <!-- WEBAPP -->
+  <section id="appView" class="app-container hidden">
+
+    <aside class="sidebar">
+      <h2>BioWallet</h2>
+      <p>Club Deportivo</p>
+
+      <nav>
+        <button onclick="mostrarSeccion('inicio')">Inicio</button>
+        <button onclick="mostrarSeccion('actividad')">Registrar actividad</button>
+        <button onclick="mostrarSeccion('saldo')">Mi saldo</button>
+        <button onclick="mostrarSeccion('estado')">Ver estado</button>
+      </nav>
+
+      <button class="logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </aside>
+
+    <main class="content">
+
+      <!-- INICIO -->
+      <section id="inicio" class="section active">
+        <h1>Bienvenido a BioWallet WebApp</h1>
+        <p>
+          BioWallet es una aplicación web para un club deportivo que permite
+          registrar actividad física, convertir kilómetros recorridos en puntos
+          y mantener un saldo acumulado en el navegador.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Registro de actividad</h3>
+            <p>El usuario ingresa los kilómetros recorridos diariamente.</p>
+          </div>
+
+          <div class="card">
+            <h3>Conversión de puntos</h3>
+            <p>El sistema genera un factor aleatorio entre 1.5 y 5.0.</p>
+          </div>
+
+          <div class="card">
+            <h3>Saldo histórico</h3>
+            <p>Los puntos se guardan localmente usando localStorage.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVIDAD -->
+      <section id="actividad" class="section">
+        <h1>Registrar actividad física</h1>
+        <p>Ingrese los kilómetros recorridos para convertirlos en puntos.</p>
+
+        <div class="panel">
+          <label>Kilómetros recorridos</label>
+          <input type="number" id="kilometros" placeholder="Ejemplo: 5.5" min="0" step="0.1">
+
+          <button onclick="convertirActividad()">Convertir</button>
+
+          <div class="resultado">
+            <p><strong>Factor generado:</strong> <span id="factor">--</span></p>
+            <p><strong>Puntos obtenidos:</strong> <span id="puntos">0.00</span></p>
+          </div>
+
+          <button class="secondary" onclick="guardarPuntos()">Guardar puntos</button>
+        </div>
+
+        <p id="mensajeActividad" class="mensaje"></p>
+      </section>
+
+      <!-- SALDO -->
+      <section id="saldo" class="section">
+        <h1>Mi saldo BioWallet</h1>
+
+        <div class="saldo-box">
+          <p>Saldo histórico acumulado</p>
+          <h2><span id="saldoTotal">0.00</span> puntos</h2>
+        </div>
+
+        <button class="danger" onclick="resetearSaldo()">Reiniciar historial</button>
+
+        <p class="nota">
+          En esta versión WebApp se utiliza localStorage para guardar el saldo
+          en el navegador, simulando el almacenamiento local del proyecto original.
+        </p>
+      </section>
+
+      <!-- ESTADO -->
+      <section id="estado" class="section">
+        <h1>Estado del socio</h1>
+
+        <div class="estado-box">
+          <p id="mensajeEstado">Presiona el botón para consultar tu estado.</p>
+        </div>
+
+        <button onclick="verEstado()">Ver estado</button>
+      </section>
+
+    </main>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
