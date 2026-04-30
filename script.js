@@ -26,8 +26,8 @@ function cerrarSesion() {
   document.getElementById("password").value = "";
   document.getElementById("loginMensaje").textContent = "";
 
-  document.getElementById("appView").classList.add("hidden");
-  document.getElementById("loginView").classList.remove("hidden");
+  document.getElementById("appView").style.display = "none";
+  document.getElementById("loginView").style.display = "flex";
 }
 
 function mostrarSeccion(id) {
